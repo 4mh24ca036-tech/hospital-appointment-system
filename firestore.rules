@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net (default-deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable validation helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Match blocks for every collection in blueprint
+    
+    match /patients/{patientId} {
+      allow get, list, create, update, delete: if true; // Backend runs operations
+    }
+
+    match /admins/{adminId} {
+      allow get, list, create, update, delete: if true;
+    }
+
+    match /doctors/{doctorId} {
+      allow get, list, create, update, delete: if true;
+    }
+
+    match /appointments/{appointmentId} {
+      allow get, list, create, update, delete: if true;
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "patient": {
+      "title": "Patient",
+      "description": "Patient account registration credentials and info",
+      "type": "object",
+      "properties": {
+        "patient_id": { "type": "string", "description": "Unique patient ID" },
+        "full_name": { "type": "string", "description": "Full name of the patient" },
+        "email": { "type": "string", "format": "email", "description": "Email address of the patient" },
+        "phone": { "type": "string", "description": "Phone number or coordinate" },
+        "password_hash": { "type": "string", "description": "SHA-256 hashed password for authentication" },
+        "created_at": { "type": "string", "format": "date-time", "description": "Time of registration" }
+      },
+      "required": ["patient_id", "full_name", "email", "phone", "password_hash", "created_at"]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "Admin console credential block",
+      "type": "object",
+      "properties": {
+        "admin_id": { "type": "string", "description": "Unique admin ID" },
+        "username": { "type": "string", "description": "Admins login username" },
+        "password_hash": { "type": "string", "description": "SHA-256 hashed password for admin console authorization" }
+      },
+      "required": ["admin_id", "username", "password_hash"]
+    },
+    "doctor": {
+      "title": "Doctor",
+      "description": "Registered specialist physician info",
+      "type": "object",
+      "properties": {
+        "doctor_id": { "type": "string", "description": "Unique ID for doctor" },
+        "doctor_name": { "type": "string", "description": "Display name of the doctor" },
+        "specialization": { "type": "string", "description": "Medical specialization field" },
+        "available_days": { "type": "array", "description": "Days of week they are available" },
+        "available_slots": { "type": "array", "description": "Time slots available for booking" },
+        "photo_url": { "type": "string", "description": "Doctor portal profile image URL" }
+      },
+      "required": ["doctor_id", "doctor_name", "specialization", "available_days", "available_slots"]
+    },
+    "appointment": {
+      "title": "Appointment",
+      "description": "Patient clinic booking slot records",
+      "type": "object",
+      "properties": {
+        "appointment_id": { "type": "string", "description": "Unique ID for appointment" },
+        "patient_id": { "type": "string", "description": "Referenced patient ID" },
+        "doctor_id": { "type": "string", "description": "Referenced doctor ID" },
+        "appointment_date": { "type": "string", "description": "Scheduled date" },
+        "appointment_time": { "type": "string", "description": "Scheduled time slot" },
+        "status": { "type": "string", "enum": ["Upcoming", "Completed", "Cancelled"], "description": "Status of clinical visit" }
+      },
+      "required": ["appointment_id", "patient_id", "doctor_id", "appointment_date", "appointment_time", "status"]
+    }
+  },
+  "firestore": {
+    "patients": {
+      "schema": "patient",
+      "description": "All patient registers"
+    },
+    "admins": {
+      "schema": "admin",
+      "description": "System database admin registers"
+    },
+    "doctors": {
+      "schema": "doctor",
+      "description": "Registered clinical medical panel experts"
+    },
+    "appointments": {
+      "schema": "appointment",
+      "description": "Booking slot allocations"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "WellCare Hospital",
+  "description": "A complete hospital appointment booking website with patient registration, doctor directories, secure authentication, and administrative dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
