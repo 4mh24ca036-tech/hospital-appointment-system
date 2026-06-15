@@ -3,6 +3,7 @@ import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { db, hashPassword, testConnection } from './src/db/mysqlStore';
+import cron from 'node-cron';
 
 const app = express();
 const PORT = 3000;
@@ -376,6 +377,453 @@ app.get('/api/reports', requireAdmin, async (req, res) => {
   });
 });
 
+// ============================================================
+// SYMPTOM-BASED DOCTOR RECOMMENDATION API
+// ============================================================
+
+// Get all symptoms
+app.get('/api/symptoms', asyncHandler(async (_req, res) => {
+  console.log('[API] GET /api/symptoms - Fetching all symptoms');
+  const startTime = Date.now();
+  
+  try {
+    const symptoms = await db.getSymptoms();
+    const executionTime = Date.now() - startTime;
+    console.log(`[API] GET /api/symptoms - Success: ${symptoms.length} symptoms in ${executionTime}ms`);
+    res.json(symptoms);
+  } catch (error: any) {
+    console.error('[API] GET /api/symptoms - Error:', error.message);
+    res.status(500).json({ error: 'Failed to fetch symptoms. Please try again later.' });
+  }
+}));
+
+// Recommend doctors based on symptoms
+app.post('/api/symptoms/recommend', asyncHandler(async (req, res) => {
+  const { symptoms } = req.body;
+  const startTime = Date.now();
+  
+  console.log('[API] === RECOMMENDATION API REQUEST START ===');
+  console.log('[API] Request received at:', new Date(startTime).toISOString());
+  console.log('[API] Request body:', { symptoms });
+  console.log('[API] Symptoms count:', symptoms?.length || 0);
+  
+  // Validation
+  if (!symptoms || !Array.isArray(symptoms)) {
+    console.error('[API] === RECOMMENDATION API VALIDATION ERROR ===');
+    console.error('[API] Invalid symptoms format');
+    console.error('[API] Expected: Array of symptom names');
+    console.error('[API] Received:', typeof symptoms);
+    return res.status(400).json({ 
+      error: 'Symptoms must be an array.',
+      details: 'Expected format: { "symptoms": ["fever", "headache", ...] }'
+    });
+  }
+  
+  if (symptoms.length === 0) {
+    console.error('[API] === RECOMMENDATION API VALIDATION ERROR ===');
+    console.error('[API] Empty symptoms array');
+    return res.status(400).json({ 
+      error: 'At least one symptom is required.',
+      details: 'Please select at least one symptom to get doctor recommendations.'
+    });
+  }
+
+  try {
+    console.log('[API] Calling database recommendation service');
+    const recommendation = await db.recommendDoctorsBySymptoms(symptoms);
+    const executionTime = Date.now() - startTime;
+    
+    console.log('[API] === RECOMMENDATION API SUCCESS ===');
+    console.log(`[API] Total execution time: ${executionTime}ms`);
+    console.log('[API] Response structure validation:');
+    console.log('[API]   - recommendedSpecialty:', recommendation.recommendedSpecialty);
+    console.log('[API]   - recommendedDoctors count:', recommendation.recommendedDoctors?.length || 0);
+    console.log('[API]   - matchedSymptoms count:', recommendation.matchedSymptoms?.length || 0);
+    console.log('[API]   - ranking keys:', Object.keys(recommendation.ranking || {}));
+    
+    // Validate response structure
+    if (!recommendation.recommendedSpecialty) {
+      console.error('[API] === RESPONSE STRUCTURE ERROR ===');
+      console.error('[API] Missing recommendedSpecialty in response');
+      return res.status(500).json({ 
+        error: 'Invalid response structure from database',
+        details: 'Missing recommendedSpecialty field'
+      });
+    }
+    
+    if (!Array.isArray(recommendation.recommendedDoctors)) {
+      console.error('[API] === RESPONSE STRUCTURE ERROR ===');
+      console.error('[API] recommendedDoctors is not an array');
+      return res.status(500).json({ 
+        error: 'Invalid response structure from database',
+        details: 'recommendedDoctors must be an array'
+      });
+    }
+    
+    console.log('[API] Response structure validated successfully');
+    console.log('[API] Sending response to frontend');
+    res.json(recommendation);
+  } catch (error: any) {
+    const executionTime = Date.now() - startTime;
+    console.error('[API] === RECOMMENDATION API ERROR ===');
+    console.error('[API] Error time:', new Date().toISOString());
+    console.error('[API] Execution time before error:', executionTime, 'ms');
+    console.error('[API] Error message:', error.message);
+    console.error('[API] Error stack:', error.stack);
+    
+    // Handle specific errors
+    if (error.message.includes('No symptoms provided')) {
+      return res.status(400).json({ 
+        error: 'No symptoms provided for recommendation.',
+        details: 'Please select at least one symptom.'
+      });
+    }
+    
+    return res.status(500).json({ 
+      error: 'Failed to get recommendations.',
+      details: error.message || 'An unexpected error occurred'
+    });
+  }
+}));
+
+// ============================================================
+// MEDICINE REMINDER APIS
+// ============================================================
+
+// Get patient's medicine reminders
+app.get('/api/medicine-reminders', authenticate, asyncHandler(async (req, res) => {
+  const patientId = req.body.isPatient ? req.body.user.patient_id : req.query.patient_id as string;
+  
+  if (!patientId) {
+    return res.status(400).json({ error: 'Patient ID is required.' });
+  }
+
+  // Patients can only view their own reminders
+  if (req.body.isPatient && patientId !== req.body.user.patient_id) {
+    return res.status(403).json({ error: 'Access denied.' });
+  }
+
+  const reminders = await db.getMedicineReminders(patientId);
+  res.json(reminders);
+}));
+
+// Create medicine reminder
+app.post('/api/medicine-reminders', authenticate, asyncHandler(async (req, res) => {
+  const { medicine_name, dosage, reminder_time, start_date, end_date, email_enabled } = req.body;
+  
+  if (!medicine_name || !dosage || !reminder_time || !start_date) {
+    return res.status(400).json({ error: 'Medicine name, dosage, reminder time, and start date are required.' });
+  }
+
+  const patientId = req.body.isPatient ? req.body.user.patient_id : req.body.patient_id;
+  if (!patientId) {
+    return res.status(400).json({ error: 'Patient ID is required.' });
+  }
+
+  const reminder = await db.createMedicineReminder(
+    patientId,
+    medicine_name,
+    dosage,
+    reminder_time,
+    start_date,
+    end_date || null,
+    email_enabled !== false
+  );
+
+  res.status(201).json({ message: 'Medicine reminder created successfully!', reminder });
+}));
+
+// Update medicine reminder
+app.put('/api/medicine-reminders/:id', authenticate, asyncHandler(async (req, res) => {
+  const reminderId = Number(req.params.id);
+  const { medicine_name, dosage, reminder_time, start_date, end_date, email_enabled } = req.body;
+  
+  if (!medicine_name || !dosage || !reminder_time || !start_date) {
+    return res.status(400).json({ error: 'All fields are required.' });
+  }
+
+  const reminder = await db.updateMedicineReminder(
+    reminderId,
+    medicine_name,
+    dosage,
+    reminder_time,
+    start_date,
+    end_date || null,
+    email_enabled !== false
+  );
+
+  res.json({ message: 'Medicine reminder updated successfully!', reminder });
+}));
+
+// Delete medicine reminder
+app.delete('/api/medicine-reminders/:id', authenticate, asyncHandler(async (req, res) => {
+  const reminderId = Number(req.params.id);
+  await db.deleteMedicineReminder(reminderId);
+  res.json({ message: 'Medicine reminder deleted successfully!' });
+}));
+
+// Mark reminder as taken
+app.put('/api/medicine-reminders/:id/taken', authenticate, asyncHandler(async (req, res) => {
+  const startTime = Date.now();
+  const reminderId = Number(req.params.id);
+  
+  console.log('[API REMINDERS] === MARK REMINDER AS TAKEN START ===');
+  console.log('[API REMINDERS] Reminder ID:', reminderId);
+  
+  const result = await db.markReminderAsTakenWithNotification(reminderId);
+  const executionTime = Date.now() - startTime;
+  
+  if (result.reminderSuccess) {
+    console.log('[API REMINDERS] Reminder marked as taken successfully');
+    console.log('[API REMINDERS] Notification marked as read:', result.notificationSuccess);
+    console.log('[API REMINDERS] Rows matched:', result.rowsMatched);
+    console.log('[API REMINDERS] Rows changed:', result.rowsChanged);
+    console.log('[API REMINDERS] Execution time:', executionTime, 'ms');
+    console.log('[API REMINDERS] === MARK REMINDER AS TAKEN SUCCESS ===');
+    res.json({ 
+      message: 'Reminder marked as taken successfully!',
+      notificationMarkedAsRead: result.notificationSuccess,
+      rowsMatched: result.rowsMatched,
+      rowsChanged: result.rowsChanged
+    });
+  } else {
+    console.error('[API REMINDERS] Reminder not found');
+    console.error('[API REMINDERS] Execution time:', executionTime, 'ms');
+    console.error('[API REMINDERS] === MARK REMINDER AS TAKEN ERROR ===');
+    res.status(404).json({ error: 'Reminder not found.' });
+  }
+}));
+
+// Postpone reminder (Remind Me Later)
+app.put('/api/medicine-reminders/:id/postpone', authenticate, asyncHandler(async (req, res) => {
+  const reminderId = Number(req.params.id);
+  const { minutes } = req.body;
+  const success = await db.postponeReminder(reminderId, minutes || 10);
+  
+  if (success) {
+    res.json({ message: 'Reminder postponed successfully!' });
+  } else {
+    res.status(404).json({ error: 'Reminder not found.' });
+  }
+}));
+
+// ============================================================
+// NOTIFICATION APIS (Browser-based notifications)
+// ============================================================
+
+// Get patient's notifications
+app.get('/api/notifications', authenticate, asyncHandler(async (req, res) => {
+  const startTime = Date.now();
+  const patientId = req.body.isPatient ? req.body.user.patient_id : req.query.patient_id as string;
+  
+  console.log('[API NOTIFICATIONS] === GET NOTIFICATIONS START ===');
+  console.log('[API NOTIFICATIONS] Patient ID:', patientId);
+  console.log('[API NOTIFICATIONS] Request time:', new Date(startTime).toISOString());
+  
+  if (!patientId) {
+    console.error('[API NOTIFICATIONS] Validation error: Missing patient ID');
+    return res.status(400).json({ error: 'Patient ID is required.' });
+  }
+
+  try {
+    const notifications = await db.getNotifications(patientId);
+    const executionTime = Date.now() - startTime;
+    
+    console.log('[API NOTIFICATIONS] Notifications found:', notifications.length);
+    console.log('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.log('[API NOTIFICATIONS] === GET NOTIFICATIONS SUCCESS ===');
+    
+    res.json(notifications);
+  } catch (error: any) {
+    const executionTime = Date.now() - startTime;
+    console.error('[API NOTIFICATIONS] Error:', error.message);
+    console.error('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.error('[API NOTIFICATIONS] === GET NOTIFICATIONS ERROR ===');
+    res.status(500).json({ error: 'Failed to fetch notifications.' });
+  }
+}));
+
+// Mark notification as read
+app.put('/api/notifications/:id/read', authenticate, asyncHandler(async (req, res) => {
+  const startTime = Date.now();
+  const notificationId = req.params.id;
+  
+  console.log('[API NOTIFICATIONS] === MARK AS READ START ===');
+  console.log('[API NOTIFICATIONS] Notification ID:', notificationId);
+  
+  // Defensive check for invalid notification ID
+  if (!notificationId || notificationId === undefined || notificationId === null || notificationId === '') {
+    console.error('[API NOTIFICATIONS] Validation error: Invalid notification ID:', notificationId);
+    const executionTime = Date.now() - startTime;
+    console.error('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.error('[API NOTIFICATIONS] === MARK AS READ ERROR ===');
+    return res.status(400).json({ error: 'Invalid notification ID.' });
+  }
+  
+  const success = await db.markNotificationAsRead(notificationId);
+  const executionTime = Date.now() - startTime;
+  
+  if (success) {
+    console.log('[API NOTIFICATIONS] Notification marked as read');
+    console.log('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.log('[API NOTIFICATIONS] === MARK AS READ SUCCESS ===');
+    res.json({ message: 'Notification marked as read.' });
+  } else {
+    console.error('[API NOTIFICATIONS] Notification not found');
+    console.error('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.error('[API NOTIFICATIONS] === MARK AS READ ERROR ===');
+    res.status(404).json({ error: 'Notification not found.' });
+  }
+}));
+
+// Mark all notifications as read
+app.put('/api/notifications/read-all', authenticate, asyncHandler(async (req, res) => {
+  const startTime = Date.now();
+  const patientId = req.body.isPatient ? req.body.user.patient_id : req.query.patient_id as string;
+  
+  console.log('[API NOTIFICATIONS] === MARK ALL AS READ START ===');
+  console.log('[API NOTIFICATIONS] Patient ID:', patientId);
+  
+  if (!patientId) {
+    console.error('[API NOTIFICATIONS] Validation error: Missing patient ID');
+    return res.status(400).json({ error: 'Patient ID is required.' });
+  }
+
+  const success = await db.markAllNotificationsAsRead(patientId);
+  const executionTime = Date.now() - startTime;
+  
+  console.log('[API NOTIFICATIONS] All notifications marked as read');
+  console.log('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+  console.log('[API NOTIFICATIONS] === MARK ALL AS READ SUCCESS ===');
+  
+  res.json({ message: 'All notifications marked as read.' });
+}));
+
+// Delete notification
+app.delete('/api/notifications/:id', authenticate, asyncHandler(async (req, res) => {
+  const startTime = Date.now();
+  const notificationId = req.params.id;
+  
+  console.log('[API NOTIFICATIONS] === DELETE NOTIFICATION START ===');
+  console.log('[API NOTIFICATIONS] Notification ID:', notificationId);
+  
+  // Defensive check for invalid notification ID
+  if (!notificationId || notificationId === undefined || notificationId === null || notificationId === '') {
+    console.error('[API NOTIFICATIONS] Validation error: Invalid notification ID:', notificationId);
+    const executionTime = Date.now() - startTime;
+    console.error('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.error('[API NOTIFICATIONS] === DELETE NOTIFICATION ERROR ===');
+    return res.status(400).json({ error: 'Invalid notification ID.' });
+  }
+  
+  const success = await db.deleteNotification(notificationId);
+  const executionTime = Date.now() - startTime;
+  
+  if (success) {
+    console.log('[API NOTIFICATIONS] Notification deleted');
+    console.log('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.log('[API NOTIFICATIONS] === DELETE NOTIFICATION SUCCESS ===');
+    res.json({ message: 'Notification deleted successfully.' });
+  } else {
+    console.error('[API NOTIFICATIONS] Notification not found');
+    console.error('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.error('[API NOTIFICATIONS] === DELETE NOTIFICATION ERROR ===');
+    res.status(404).json({ error: 'Notification not found.' });
+  }
+}));
+
+// Test notification endpoint
+app.post('/api/notifications/test', authenticate, asyncHandler(async (req, res) => {
+  const startTime = Date.now();
+  const { type, title, message, data } = req.body;
+  const patientId = req.body.isPatient ? req.body.user.patient_id : req.body.user.id;
+  
+  console.log('[API NOTIFICATIONS] === TEST NOTIFICATION START ===');
+  console.log('[API NOTIFICATIONS] Patient ID:', patientId);
+  console.log('[API NOTIFICATIONS] Type:', type);
+  console.log('[API NOTIFICATIONS] Title:', title);
+  
+  if (!patientId) {
+    console.error('[API NOTIFICATIONS] Validation error: Missing patient ID');
+    return res.status(400).json({ error: 'Patient ID is required.' });
+  }
+
+  try {
+    const notification = await db.createNotification(
+      patientId,
+      type || 'general',
+      title || 'Test Notification',
+      message || 'This is a test notification.',
+      data || {}
+    );
+    const executionTime = Date.now() - startTime;
+    
+    console.log('[API NOTIFICATIONS] Test notification created:', notification.notification_id);
+    console.log('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.log('[API NOTIFICATIONS] === TEST NOTIFICATION SUCCESS ===');
+    
+    res.json({ 
+      success: true, 
+      message: 'Test notification created successfully',
+      notification 
+    });
+  } catch (error: any) {
+    const executionTime = Date.now() - startTime;
+    console.error('[API NOTIFICATIONS] Error:', error.message);
+    console.error('[API NOTIFICATIONS] Execution time:', executionTime, 'ms');
+    console.error('[API NOTIFICATIONS] === TEST NOTIFICATION ERROR ===');
+    res.status(500).json({ error: 'Failed to create test notification.' });
+  }
+}));
+
+// ============================================================
+// AI CHATBOT API
+// ============================================================
+
+// Health check endpoint for Medical Guidance system
+app.get('/api/medical-guidance/health', asyncHandler(async (_req, res) => {
+  const healthStatus = {
+    status: 'healthy',
+    provider: 'Local Knowledge Base',
+    configured: true,
+    timestamp: new Date().toISOString()
+  };
+  
+  console.log('[API MEDICAL GUIDANCE HEALTH] Health check requested');
+  console.log('[API MEDICAL GUIDANCE HEALTH] Status:', healthStatus.status);
+  
+  res.json(healthStatus);
+}));
+
+app.post('/api/medical-guidance', asyncHandler(async (req, res) => {
+  const { message } = req.body;
+  
+  console.log('[API MEDICAL GUIDANCE] === REQUEST START ===');
+  console.log('[API MEDICAL GUIDANCE] Message:', message);
+  
+  if (!message) {
+    console.error('[API MEDICAL GUIDANCE] Message is required');
+    return res.status(400).json({ error: 'Message is required.' });
+  }
+
+  try {
+    const { getMedicalGuidance } = await import('./src/services/medicalGuidanceService.js');
+    const result = getMedicalGuidance(message);
+    
+    console.log('[API MEDICAL GUIDANCE] Response generated successfully');
+    console.log('[API MEDICAL GUIDANCE] === REQUEST END ===');
+    
+    res.json(result);
+  } catch (error: any) {
+    console.error('[API MEDICAL GUIDANCE] Error:', error);
+    console.log('[API MEDICAL GUIDANCE] === REQUEST END ===');
+    res.status(500).json({ 
+      success: false,
+      error: 'Failed to process request'
+    });
+  }
+}));
+
 // ==========================================
 // VITE AND STATIC SERVING
 // ==========================================
@@ -389,6 +837,56 @@ async function startServer() {
     console.error('Check that MySQL is running and your .env DB settings are correct.');
     process.exit(1);
   }
+
+  // ============================================================
+  // MEDICINE REMINDER NOTIFICATION SCHEDULER (CRON JOB)
+  // ============================================================
+  // Run every minute to check for due reminders and create browser notifications
+  cron.schedule('* * * * *', async () => {
+    try {
+      console.log('[CRON] === MEDICINE REMINDER SCHEDULER START ===');
+      
+      const dueReminders = await db.getDueReminders();
+      
+      if (dueReminders.length === 0) {
+        console.log('[CRON] No due reminders found');
+        console.log('[CRON] === MEDICINE REMINDER SCHEDULER END ===');
+        return; // No reminders due
+      }
+
+      console.log(`[CRON] Found ${dueReminders.length} due reminder(s) at ${new Date().toISOString()}`);
+      
+      for (const reminder of dueReminders as any[]) {
+        console.log(`[CRON] Processing reminder ID: ${reminder.reminder_id}, Medicine: ${reminder.medicine_name}`);
+        
+        // Create browser notification
+        await db.createNotification(
+          reminder.patient_id,
+          'medicine',
+          'Medicine Reminder',
+          `Time to take ${reminder.medicine_name} - ${reminder.dosage}`,
+          {
+            reminder_id: reminder.reminder_id,
+            medicine_name: reminder.medicine_name,
+            dosage: reminder.dosage,
+            reminder_time: reminder.reminder_time
+          }
+        );
+        
+        // Mark notification as sent to prevent duplicates
+        await db.markReminderNotificationSent(reminder.reminder_id);
+        
+        console.log(`[CRON] Created notification for patient ${reminder.patient_id}: ${reminder.medicine_name}`);
+      }
+      
+      console.log('[CRON] === MEDICINE REMINDER SCHEDULER END ===');
+    } catch (error: any) {
+      console.error('[CRON] Error processing medicine reminders:', error.message);
+      console.error('[CRON] === MEDICINE REMINDER SCHEDULER ERROR ===');
+    }
+  });
+
+  console.log('[CRON] ✓ Medicine reminder notification scheduler started (runs every minute)');
 
   if (process.env.NODE_ENV !== 'production') {
     // In dev mode, mount Vite middleware so HMR and code compilation work out of the box

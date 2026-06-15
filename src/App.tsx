@@ -6,6 +6,10 @@ import DoctorDirectory from './components/DoctorDirectory';
 import ContactUs from './components/ContactUs';
 import PatientPortal from './components/PatientPortal';
 import AdminPortal from './components/AdminPortal';
+import SymptomDoctorRecommendation from './components/SymptomDoctorRecommendation';
+import MedicineReminders from './components/MedicineReminders';
+import ChatbotWidget from './components/ChatbotWidget';
+import NotificationCenter from './components/NotificationCenter';
 import { Doctor, UserSession } from './types';
 import { ShieldCheck, HeartPulse, Stethoscope, ChevronRight, Phone, Mail, Clock } from 'lucide-react';
 
@@ -214,6 +218,21 @@ export default function App() {
           </div>
         )}
 
+        {currentTab === 'symptom-check' && (
+          <div className="animate-fade-in" id="symptom-check-tab-content">
+            <SymptomDoctorRecommendation
+              session={session}
+              onBookDoctor={handleBookDoctorRedirect}
+            />
+          </div>
+        )}
+
+        {currentTab === 'medicine-reminders' && (
+          <div className="animate-fade-in" id="medicine-reminders-tab-content">
+            <MedicineReminders session={session} />
+          </div>
+        )}
+
         {currentTab === 'patient-portal' && (
           <div className="animate-fade-in" id="patient-portal-tab-content">
             <PatientPortal
@@ -263,6 +282,7 @@ export default function App() {
                 <li><button onClick={() => setCurrentTab('home')} className="hover:text-white cursor-pointer py-1 block">Hospital Homepage</button></li>
                 <li><button onClick={() => setCurrentTab('about')} className="hover:text-white cursor-pointer py-1 block">Clinical Personnel & Values</button></li>
                 <li><button onClick={() => setCurrentTab('doctors')} className="hover:text-white cursor-pointer py-1 block">Specialists Directory</button></li>
+                <li><button onClick={() => setCurrentTab('symptom-check')} className="hover:text-white cursor-pointer py-1 block">AI Symptom Check</button></li>
                 <li><button onClick={() => setCurrentTab('patient-portal')} className="hover:text-white cursor-pointer py-1 block">Patient Dashboard Hub</button></li>
                 <li><button onClick={() => setCurrentTab('admin-portal')} className="hover:text-white cursor-pointer py-1 block">Administrative Dashboard</button></li>
               </ul>
@@ -295,6 +315,12 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* 4. Global Chatbot Widget */}
+      <ChatbotWidget />
+
+      {/* 5. Global Notification Center */}
+      <NotificationCenter session={session} />
 
     </div>
   );

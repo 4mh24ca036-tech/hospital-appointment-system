@@ -1,0 +1,541 @@
+{
+  "symptoms": [
+    {
+      "symptomName": "Heart Attack Symptoms",
+      "aliases": ["heart attack", "cardiac arrest", "myocardial infarction", "chest pain emergency"],
+      "precautions": [
+        "Call emergency services immediately (911 or local emergency number)",
+        "Chew aspirin if not allergic, as recommended by emergency services",
+        "Stay calm and sit or lie down in a comfortable position",
+        "Loosen tight clothing",
+        "Do not drive yourself to the hospital"
+      ],
+      "emergencyWarningSigns": [
+        "Chest pain or discomfort that feels like pressure, squeezing, or fullness",
+        "Pain or discomfort in one or both arms, back, neck, jaw, or stomach",
+        "Shortness of breath with or without chest discomfort",
+        "Breaking out in a cold sweat, nausea, or lightheadedness",
+        "Sudden severe chest pain with no apparent cause"
+      ],
+      "whenToConsultDoctor": [
+        "Immediately if experiencing any heart attack symptoms",
+        "If you have risk factors (family history, high blood pressure, smoking, diabetes)",
+        "For regular cardiac checkups if over 40 or with risk factors"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Heart attack is a medical emergency requiring immediate professional medical attention."
+    },
+    {
+      "symptomName": "Fever",
+      "aliases": ["fever", "high temperature", "elevated temperature", "pyrexia"],
+      "precautions": [
+        "Drink plenty of fluids to stay hydrated",
+        "Rest adequately to help your body fight infection",
+        "Wear lightweight clothing and keep room comfortable",
+        "Use lukewarm sponge bath if fever is high",
+        "Monitor temperature regularly"
+      ],
+      "emergencyWarningSigns": [
+        "Fever above 103°F (39.4°C) in adults",
+        "Fever lasting more than 3 days",
+        "Difficulty breathing or chest pain",
+        "Severe headache or neck stiffness",
+        "Confusion or extreme irritability",
+        "Seizures or loss of consciousness"
+      ],
+      "whenToConsultDoctor": [
+        "Fever above 102°F (38.9°C) in adults",
+        "Fever lasting more than 3 days",
+        "Fever with severe symptoms (stiff neck, confusion, difficulty breathing)",
+        "Fever in infants under 3 months old (any fever)",
+        "Fever with rash or other concerning symptoms"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Headache",
+      "aliases": ["headache", "cephalgia", "head pain", "migraine"],
+      "precautions": [
+        "Rest in a quiet, dark room",
+        "Apply cold or warm compresses to head or neck",
+        "Stay hydrated with water",
+        "Practice relaxation techniques",
+        "Maintain regular sleep schedule"
+      ],
+      "emergencyWarningSigns": [
+        "Sudden, severe headache (thunderclap headache)",
+        "Headache with fever, stiff neck, confusion, seizures",
+        "Headache after head injury",
+        "Headache with vision changes or loss of vision",
+        "Headache with numbness or weakness on one side"
+      ],
+      "whenToConsultDoctor": [
+        "Headache that is different from usual pattern",
+        "Headaches that occur more frequently or are more severe",
+        "Headache that doesn't respond to over-the-counter medication",
+        "Headache that interferes with daily activities",
+        "Headache with other concerning symptoms"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Cough",
+      "aliases": ["cough", "tussis", "persistent cough", "dry cough", "wet cough"],
+      "precautions": [
+        "Stay hydrated to thin mucus",
+        "Use honey for cough relief (not for children under 1 year)",
+        "Elevate head while sleeping",
+        "Avoid irritants like smoke, dust, and strong odors",
+        "Use a humidifier to moisten air"
+      ],
+      "emergencyWarningSigns": [
+        "Coughing up blood or pink, frothy mucus",
+        "Difficulty breathing or shortness of breath",
+        "Chest pain with coughing",
+        "High fever with cough",
+        "Cough lasting more than 3 weeks",
+        "Wheezing or whistling sound when breathing"
+      ],
+      "whenToConsultDoctor": [
+        "Cough lasting more than 3 weeks",
+        "Cough with thick, green, or bloody mucus",
+        "Cough with fever, weight loss, or night sweats",
+        "Cough in children under 3 months old",
+        "Cough with other concerning symptoms"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Common Cold",
+      "aliases": ["cold", "common cold", "upper respiratory infection", "rhinovirus"],
+      "precautions": [
+        "Get plenty of rest",
+        "Drink fluids to stay hydrated",
+        "Use saline nasal drops or spray",
+        "Gargle with warm salt water for sore throat",
+        "Use over-the-counter cold medications as directed"
+      ],
+      "emergencyWarningSigns": [
+        "Difficulty breathing or wheezing",
+        "High fever (above 102°F in adults)",
+        "Symptoms lasting more than 10 days",
+        "Severe sinus pain",
+        "Cough with thick, colored mucus"
+      ],
+      "whenToConsultDoctor": [
+        "Symptoms lasting more than 10 days",
+        "High fever or fever that lasts more than 3 days",
+        "Difficulty breathing or chest pain",
+        "Severe throat pain or inability to swallow",
+        "Symptoms in infants under 3 months old"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Diabetes",
+      "aliases": ["diabetes", "high blood sugar", "hyperglycemia", "diabetes mellitus"],
+      "precautions": [
+        "Monitor blood sugar regularly as directed by healthcare provider",
+        "Follow prescribed medication regimen",
+        "Maintain healthy diet with controlled carbohydrate intake",
+        "Exercise regularly as approved by healthcare provider",
+        "Maintain healthy weight"
+      ],
+      "emergencyWarningSigns": [
+        "Blood sugar above 240 mg/dL with ketones in urine",
+        "Blood sugar below 70 mg/dL (hypoglycemia)",
+        "Confusion, slurred speech, or difficulty concentrating",
+        "Fruity breath odor",
+        "Nausea, vomiting, or abdominal pain",
+        "Loss of consciousness"
+      ],
+      "whenToConsultDoctor": [
+        "Difficulty managing blood sugar levels",
+        "Frequent episodes of high or low blood sugar",
+        "New or worsening symptoms",
+        "Need for medication adjustment",
+        "Regular follow-up appointments as recommended"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Diabetes requires ongoing medical management under the supervision of a healthcare provider."
+    },
+    {
+      "symptomName": "Asthma",
+      "aliases": ["asthma", "bronchial asthma", "asthma attack", "wheezing"],
+      "precautions": [
+        "Use prescribed inhaler as directed",
+        "Identify and avoid asthma triggers",
+        "Maintain clean indoor environment",
+        "Exercise with caution and proper warm-up",
+        "Follow asthma action plan from healthcare provider"
+      ],
+      "emergencyWarningSigns": [
+        "Difficulty breathing or speaking in full sentences",
+        "Blue lips or fingernails",
+        "Chest pain or tightness",
+        "Rapid breathing or retractions",
+        "No improvement after using rescue inhaler",
+        "Confusion or drowsiness"
+      ],
+      "whenToConsultDoctor": [
+        "Asthma symptoms not controlled with current medication",
+        "Frequent need for rescue inhaler",
+        "Nighttime symptoms disrupting sleep",
+        "Declining peak flow readings",
+        "Any signs of severe asthma attack"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Asthma requires ongoing medical management under the supervision of a healthcare provider."
+    },
+    {
+      "symptomName": "High Blood Pressure",
+      "aliases": ["high blood pressure", "hypertension", "high bp", "elevated blood pressure"],
+      "precautions": [
+        "Monitor blood pressure regularly",
+        "Follow prescribed medication regimen",
+        "Maintain healthy diet low in sodium",
+        "Exercise regularly as approved by healthcare provider",
+        "Limit alcohol consumption",
+        "Manage stress through relaxation techniques"
+      ],
+      "emergencyWarningSigns": [
+        "Blood pressure above 180/120 mmHg",
+        "Severe headache",
+        "Chest pain or tightness",
+        "Difficulty breathing",
+        "Numbness or weakness on one side",
+        "Vision changes or loss of vision",
+        "Confusion or difficulty speaking"
+      ],
+      "whenToConsultDoctor": [
+        "Blood pressure consistently above 140/90 mmHg",
+        "Difficulty managing blood pressure with current treatment",
+        "New or worsening symptoms",
+        "Need for medication adjustment",
+        "Regular follow-up appointments as recommended"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. High blood pressure requires ongoing medical management under the supervision of a healthcare provider."
+    },
+    {
+      "symptomName": "Stomach Pain",
+      "aliases": ["stomach pain", "abdominal pain", "belly pain", "tummy pain"],
+      "precautions": [
+        "Rest and avoid strenuous activity",
+        "Avoid solid foods temporarily if vomiting",
+        "Stay hydrated with clear fluids",
+        "Apply heat pad to abdomen (if not appendicitis suspected)",
+        "Avoid alcohol, caffeine, and spicy foods"
+      ],
+      "emergencyWarningSigns": [
+        "Severe, sudden abdominal pain",
+        "Pain with fever, vomiting, or inability to pass stool",
+        "Blood in stool or vomit",
+        "Pain during pregnancy",
+        "Pain with difficulty breathing",
+        "Abdomen rigid and tender to touch"
+      ],
+      "whenToConsultDoctor": [
+        "Pain lasting more than 24 hours",
+        "Pain with fever, vomiting, or other concerning symptoms",
+        "Recurring abdominal pain",
+        "Pain interfering with daily activities",
+        "Unexplained weight loss with abdominal pain"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Dehydration",
+      "aliases": ["dehydration", "dehydrated", "lack of fluids", "fluid loss"],
+      "precautions": [
+        "Drink plenty of clear fluids (water, electrolyte solutions)",
+        "Avoid caffeine and alcohol",
+        "Eat water-rich foods (fruits, vegetables)",
+        "Rest in cool environment",
+        "Monitor urine color (should be pale yellow)"
+      ],
+      "emergencyWarningSigns": [
+        "Extreme thirst",
+        "Dry or sticky mouth and tongue",
+        "Little or no urination",
+        "Dark yellow urine",
+        "Sunken eyes",
+        "Confusion or irritability",
+        "Rapid heartbeat and breathing",
+        "Fainting or dizziness"
+      ],
+      "whenToConsultDoctor": [
+        "Severe dehydration symptoms",
+        "Inability to keep fluids down",
+        "Dehydration in infants, young children, or elderly",
+        "Dehydration with fever or illness",
+        "Signs of heat exhaustion or heat stroke"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Severe dehydration requires immediate medical attention."
+    },
+    {
+      "symptomName": "Skin Rash",
+      "aliases": ["skin rash", "rash", "dermatitis", "skin irritation"],
+      "precautions": [
+        "Avoid scratching the rash",
+        "Keep area clean and dry",
+        "Use mild, fragrance-free soap",
+        "Apply cool compresses to relieve itching",
+        "Wear loose, comfortable clothing"
+      ],
+      "emergencyWarningSigns": [
+        "Rash with difficulty breathing or swelling of face/throat",
+        "Rash with fever or joint pain",
+        "Rash spreading rapidly",
+        "Rash with blisters or open sores",
+        "Rash with signs of infection (warmth, redness, pus)"
+      ],
+      "whenToConsultDoctor": [
+        "Rash covering large area of body",
+        "Rash not improving after a week",
+        "Rash with other concerning symptoms",
+        "Rash from unknown cause",
+        "Rash in sensitive areas (face, genitals)"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Chest Pain",
+      "aliases": ["chest pain", "chest discomfort", "chest tightness", "thoracic pain"],
+      "precautions": [
+        "Rest and sit in a comfortable position",
+        "Take prescribed medications as directed",
+        "Avoid strenuous activity",
+        "Stay calm and breathe slowly",
+        "Loosen tight clothing"
+      ],
+      "emergencyWarningSigns": [
+        "Crushing or squeezing chest pain",
+        "Pain spreading to arms, neck, jaw, or back",
+        "Shortness of breath or difficulty breathing",
+        "Cold sweat, nausea, or lightheadedness",
+        "Rapid or irregular heartbeat",
+        "Loss of consciousness"
+      ],
+      "whenToConsultDoctor": [
+        "Any chest pain that is new, severe, or concerning",
+        "Chest pain with other heart attack symptoms",
+        "Chest pain not relieved by rest or medication",
+        "Chest pain with risk factors for heart disease",
+        "Any unexplained chest pain"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Chest pain can be a sign of serious medical conditions requiring immediate professional medical attention."
+    },
+    {
+      "symptomName": "Sore Throat",
+      "aliases": ["sore throat", "throat pain", "pharyngitis", "throat irritation"],
+      "precautions": [
+        "Gargle with warm salt water",
+        "Drink warm or cold fluids to soothe throat",
+        "Use throat lozenges or hard candy",
+        "Avoid irritants like smoke and pollution",
+        "Use a humidifier to moisten air"
+      ],
+      "emergencyWarningSigns": [
+        "Difficulty breathing or swallowing",
+        "Drooling (especially in children)",
+        "High fever with sore throat",
+        "Swollen lymph nodes in neck",
+        "White patches on tonsils or throat",
+        "Joint pain or rash with sore throat"
+      ],
+      "whenToConsultDoctor": [
+        "Sore throat lasting more than 1 week",
+        "Severe throat pain or difficulty swallowing",
+        "Sore throat with high fever",
+        "Recurring sore throats",
+        "Sore throat with other concerning symptoms"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Migraine",
+      "aliases": ["migraine", "migraine headache", "severe headache", "vascular headache"],
+      "precautions": [
+        "Rest in a quiet, dark room",
+        "Apply cold or warm compresses",
+        "Stay hydrated with water",
+        "Take prescribed migraine medication as directed",
+        "Practice relaxation techniques and stress management"
+      ],
+      "emergencyWarningSigns": [
+        "Sudden, severe headache different from usual migraine",
+        "Headache with fever, stiff neck, confusion",
+        "Headache with vision loss or double vision",
+        "Headache with weakness or numbness",
+        "Headache after head injury"
+      ],
+      "whenToConsultDoctor": [
+        "Migraines becoming more frequent or severe",
+        "Migraine not responding to usual treatment",
+        "New or different headache pattern",
+        "Migraine with aura or other neurological symptoms",
+        "Need for preventive treatment"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Diarrhea",
+      "aliases": ["diarrhea", "loose stools", "frequent bowel movements", "runny stool"],
+      "precautions": [
+        "Stay hydrated with clear fluids and electrolyte solutions",
+        "Eat bland foods (bananas, rice, applesauce, toast)",
+        "Avoid dairy, fatty, spicy foods",
+        "Rest and avoid strenuous activity",
+        "Practice good hygiene to prevent spread"
+      ],
+      "emergencyWarningSigns": [
+        "Diarrhea lasting more than 2 days in adults",
+        "Bloody or black stools",
+        "Severe abdominal pain or cramping",
+        "High fever with diarrhea",
+        "Signs of dehydration (extreme thirst, dry mouth, little urination)",
+        "Diarrhea in infants or elderly with other symptoms"
+      ],
+      "whenToConsultDoctor": [
+        "Diarrhea lasting more than 2 days",
+        "Diarrhea with blood or mucus",
+        "Severe abdominal pain",
+        "Signs of dehydration",
+        "Diarrhea after recent travel or antibiotic use",
+        "Diarrhea in infants, young children, or elderly"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Vomiting",
+      "aliases": ["vomiting", "throwing up", "emesis", "nausea and vomiting"],
+      "precautions": [
+        "Rest and avoid solid foods temporarily",
+        "Sip clear fluids slowly to stay hydrated",
+        "Avoid strong odors and foods that trigger nausea",
+        "Eat bland foods when able to tolerate",
+        "Practice good hygiene to prevent spread"
+      ],
+      "emergencyWarningSigns": [
+        "Vomiting blood or material that looks like coffee grounds",
+        "Severe abdominal pain with vomiting",
+        "Head injury followed by vomiting",
+        "Signs of dehydration (extreme thirst, dry mouth, little urination)",
+        "Vomiting lasting more than 24 hours",
+        "Confusion or difficulty waking up"
+      ],
+      "whenToConsultDoctor": [
+        "Vomiting lasting more than 24 hours",
+        "Vomiting with blood or unusual material",
+        "Severe abdominal pain with vomiting",
+        "Signs of dehydration",
+        "Vomiting after head injury",
+        "Vomiting in infants, young children, or elderly"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Dizziness",
+      "aliases": ["dizziness", "lightheadedness", "vertigo", "feeling faint"],
+      "precautions": [
+        "Sit or lie down immediately when feeling dizzy",
+        "Rise slowly from sitting or lying position",
+        "Stay hydrated with fluids",
+        "Avoid sudden movements",
+        "Use handrails when walking on stairs"
+      ],
+      "emergencyWarningSigns": [
+        "Dizziness with chest pain or shortness of breath",
+        "Dizziness with severe headache",
+        "Dizziness with confusion or difficulty speaking",
+        "Dizziness with weakness or numbness",
+        "Fainting or loss of consciousness",
+        "Dizziness with rapid or irregular heartbeat"
+      ],
+      "whenToConsultDoctor": [
+        "Recurring or persistent dizziness",
+        "Dizziness with other concerning symptoms",
+        "Dizziness after starting new medication",
+        "Dizziness interfering with daily activities",
+        "Unexplained dizziness"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Back Pain",
+      "aliases": ["back pain", "backache", "lower back pain", "spine pain"],
+      "precautions": [
+        "Rest and avoid strenuous activity",
+        "Apply ice or heat to affected area",
+        "Take over-the-counter pain relievers as directed",
+        "Maintain good posture",
+        "Gentle stretching and movement as tolerated"
+      ],
+      "emergencyWarningSigns": [
+        "Back pain after trauma or injury",
+        "Back pain with fever",
+        "Back pain with loss of bladder or bowel control",
+        "Back pain with numbness or weakness in legs",
+        "Back pain with unexplained weight loss",
+        "Severe back pain not relieved by rest"
+      ],
+      "whenToConsultDoctor": [
+        "Back pain lasting more than 2 weeks",
+        "Back pain with other concerning symptoms",
+        "Back pain radiating down legs",
+        "Back pain with numbness or weakness",
+        "Back pain interfering with daily activities"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Joint Pain",
+      "aliases": ["joint pain", "arthralgia", "joint discomfort", "joint stiffness"],
+      "precautions": [
+        "Rest the affected joint",
+        "Apply ice or heat to reduce pain and inflammation",
+        "Gentle range of motion exercises",
+        "Maintain healthy weight to reduce joint stress",
+        "Use assistive devices if needed"
+      ],
+      "emergencyWarningSigns": [
+        "Joint pain after injury with deformity",
+        "Joint pain with fever, chills, or redness",
+        "Sudden severe joint pain",
+        "Joint pain with inability to move joint",
+        "Joint pain with significant swelling"
+      ],
+      "whenToConsultDoctor": [
+        "Joint pain lasting more than 2 weeks",
+        "Joint pain with swelling, redness, or warmth",
+        "Joint pain with fever",
+        "Joint pain interfering with daily activities",
+        "Recurring joint pain in multiple joints"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    },
+    {
+      "symptomName": "Fatigue",
+      "aliases": ["fatigue", "tiredness", "exhaustion", "lack of energy", "lethargy"],
+      "precautions": [
+        "Get adequate sleep (7-9 hours per night)",
+        "Maintain regular sleep schedule",
+        "Stay hydrated and eat balanced diet",
+        "Exercise regularly but not excessively",
+        "Manage stress through relaxation techniques"
+      ],
+      "emergencyWarningSigns": [
+        "Sudden severe fatigue with chest pain or shortness of breath",
+        "Fatigue with confusion or difficulty speaking",
+        "Fatigue with fainting or loss of consciousness",
+        "Fatigue with rapid or irregular heartbeat",
+        "Fatigue with severe weakness"
+      ],
+      "whenToConsultDoctor": [
+        "Fatigue lasting more than 2 weeks despite rest",
+        "Fatigue interfering with daily activities",
+        "Fatigue with other concerning symptoms",
+        "Unexplained fatigue",
+        "Fatigue with weight changes or other symptoms"
+      ],
+      "disclaimer": "This information is for educational purposes only and is not a medical diagnosis. Consult a healthcare provider for proper medical evaluation and treatment."
+    }
+  ]
+}

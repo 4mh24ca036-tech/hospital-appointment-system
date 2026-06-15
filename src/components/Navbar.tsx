@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, LogOut, User, ShieldAlert, Menu, X } from 'lucide-react';
+import { Activity, LogOut, User, ShieldAlert, Menu, X, Pill } from 'lucide-react';
 import { UserSession } from '../types';
 
 interface NavbarProps {
@@ -16,6 +16,7 @@ export default function Navbar({ currentTab, setCurrentTab, session, onLogout }:
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Us' },
     { id: 'doctors', label: 'Our Doctors' },
+    { id: 'symptom-check', label: 'Symptom Check' },
     { id: 'contact', label: 'Contact Us' },
   ];
 
@@ -76,16 +77,28 @@ export default function Navbar({ currentTab, setCurrentTab, session, onLogout }:
                     <span>Admin Panel</span>
                   </button>
                 ) : (
-                  <button
-                    onClick={() => handleTabClick('patient-portal')}
-                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700 bg-blue-50/50 hover:bg-blue-50 cursor-pointer ${
-                      currentTab === 'patient-portal' ? 'ring-2 ring-blue-300' : ''
-                    }`}
-                    id="nav-patient-chip"
-                  >
-                    <User className="h-4 w-4" />
-                    <span>My Dashboard</span>
-                  </button>
+                  <>
+                    <button
+                      onClick={() => handleTabClick('patient-portal')}
+                      className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-blue-100 text-[10px] font-bold uppercase tracking-widest text-blue-700 bg-blue-50/50 hover:bg-blue-50 cursor-pointer ${
+                        currentTab === 'patient-portal' ? 'ring-2 ring-blue-300' : ''
+                      }`}
+                      id="nav-patient-chip"
+                    >
+                      <User className="h-4 w-4" />
+                      <span>My Dashboard</span>
+                    </button>
+                    <button
+                      onClick={() => handleTabClick('medicine-reminders')}
+                      className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-emerald-100 text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50/50 hover:bg-emerald-50 cursor-pointer ${
+                        currentTab === 'medicine-reminders' ? 'ring-2 ring-emerald-300' : ''
+                      }`}
+                      id="nav-reminders-chip"
+                    >
+                      <Pill className="h-4 w-4" />
+                      <span>My Reminders</span>
+                    </button>
+                  </>
                 )}
                 
                 <div className="text-right">
@@ -177,14 +190,24 @@ export default function Navbar({ currentTab, setCurrentTab, session, onLogout }:
                     <span>Go to Admin Panel</span>
                   </button>
                 ) : (
-                  <button
-                    onClick={() => handleTabClick('patient-portal')}
-                    className="flex items-center space-x-2 text-blue-600 py-2 text-sm font-medium w-full hover:text-blue-700"
-                    id="mobile-nav-patient"
-                  >
-                    <User className="h-4.5 w-4.5" />
-                    <span>Go to My Dashboard</span>
-                  </button>
+                  <>
+                    <button
+                      onClick={() => handleTabClick('patient-portal')}
+                      className="flex items-center space-x-2 text-blue-600 py-2 text-sm font-medium w-full hover:text-blue-700"
+                      id="mobile-nav-patient"
+                    >
+                      <User className="h-4.5 w-4.5" />
+                      <span>Go to My Dashboard</span>
+                    </button>
+                    <button
+                      onClick={() => handleTabClick('medicine-reminders')}
+                      className="flex items-center space-x-2 text-emerald-600 py-2 text-sm font-medium w-full hover:text-emerald-700"
+                      id="mobile-nav-reminders"
+                    >
+                      <Pill className="h-4.5 w-4.5" />
+                      <span>My Medicine Reminders</span>
+                    </button>
+                  </>
                 )}
                 <button
                   onClick={() => {
